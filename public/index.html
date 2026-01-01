@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>URL Shortener Microservice</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    input, button { padding: .6rem .8rem; font-size: 1rem; }
+    code { background: #f4f4f4; padding: 0 .25rem; border-radius: 4px; }
+    pre { background: #fafafa; padding: 1rem; border-radius: 8px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>URL Shortener Microservice</h1>
+  <form action="/api/shorturl" method="post">
+    <input type="url" name="url" placeholder="https://www.example.com" required style="width:70%"/>
+    <button type="submit">Shorten</button>
+  </form>
+
+  <h2>API</h2>
+  <ul>
+    <li>POST <code>/api/shorturl</code> with body <code>url=https://freeCodeCamp.org</code> → <code>{ "original_url":"...", "short_url": 1 }</code></li>
+    <li>GET <code>/api/shorturl/1</code> → redirects to original URL</li>
+  </ul>
+
+  <p><em>Note:</em> Only <code>http(s)</code> URLs are accepted. Domain is verified with <code>dns.lookup</code>.</p>
+</body>
+</html>
